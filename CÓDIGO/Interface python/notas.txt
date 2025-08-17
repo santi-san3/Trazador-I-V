@@ -1,0 +1,2 @@
+trama de datos enviada desde el micro
+printf("v:%f:%f\n",v,i); 

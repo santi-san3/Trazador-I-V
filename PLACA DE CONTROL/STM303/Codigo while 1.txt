@@ -1,0 +1,31 @@
+	  //read_adc();
+	  recibir(1);
+      if(dato_rx==51)
+      {
+     	 state = 0;
+      }
+
+	  if(state==0)
+	  {
+    	  sprintf(c, "%d\n",1);
+    	  HAL_UART_Transmit(&huart2, (uint8_t*)c, strlen(c), 1000);
+    	  HAL_Delay(200);
+    	  recibir(1);
+          if(dato_rx==50) //pregunto por 2
+          {
+             state = 1;
+          }
+	  }
+
+      if(state == 1)
+      {
+         //procesar();
+         recibir(0);
+      }
+
+
+      if(state == 2)
+      {
+    	  enviar(2);
+    	  recibir(1);
+      }

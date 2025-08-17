@@ -1,0 +1,35 @@
+//CHEQUEAR SI FUNCIONA
+
+	  sprintf(c, "%d\n",5);
+	  HAL_UART_Transmit(&huart2, c, strlen(c),1000);
+	  HAL_Delay(300);
+      if(dato_rx==51) //pregunto por 3
+      {
+    	  sprintf(c, "%d\n",5);
+    	  HAL_UART_Transmit(&huart2, c, strlen(c),1000);
+         state = 0;
+         recibir(0);
+         cont =0;
+      }
+      if(state == 0)
+      {
+          recibir(1);
+          HAL_Delay(100);
+          if(dato_rx==50) //pregunto por 2
+          {
+              state = 3;
+              recibir(0);
+              cont = 0;
+               //RC1REG = 0; //reinicia registro usart
+          }
+          else{state=0;}
+      }
+
+      if(state==3)
+      {
+    	  sprintf(c, "%d\n",3);
+    	  HAL_UART_Transmit(&huart2, c, strlen(c),1000);
+          //prueba();
+          //procesar();
+      }
+      leds();

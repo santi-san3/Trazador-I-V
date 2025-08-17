@@ -1,0 +1,20 @@
+
+
+
+LA LETRA F DENTRO DEL PRINT
+La letra “f” dentro de los paréntesis en la instrucción 
+print(f"El número {numero} es par.") indica que se trata 
+de una cadena de formato literal o f-string. Las f-strings 
+son una forma de formatear cadenas de texto en Python que te 
+permite insertar expresiones dentro de una cadena de caracteres, 
+las cuales son evaluadas en tiempo de ejecución.
+
+VARIABLE ENTRE LLAVES DENTRO DEL PRINT
+Se utiliza para mostrar una variable numerica dentro de una cadena de caracteres.
+
+FUNCIÓN PARA DETERMINAR SI EL NUMERO ES PAR
+def es_par(n): es la definición de la función. es_par es el nombre de la función y n es el parámetro que recibe la función.
+return n % 2 == 0 es el cuerpo de la función. Utiliza el operador módulo % para dividir n por 2 y obtener el resto de esa división.
+n % 2 calcula el resto de dividir n por 2.
+== 0 compara el resto con 0. Si el resto es 0, entonces el número es par, porque los números pares son divisibles por 2 sin dejar resto.
+return devuelve el resultado de la comparación. Si el resultado es True, entonces n es par. Si es False, n es impar.

@@ -1,0 +1,31 @@
+void leds()
+{
+        if(tmr[0]>1)//para 1 seg
+        {
+            if(led_proc)  //led que indica el procesamiento de datos
+             {
+            	HAL_GPIO_WritePin(LED1_GPIO_Port, LED1_Pin, GPIO_PIN_SET);
+            	HAL_Delay(200);
+                HAL_GPIO_WritePin(LED1_GPIO_Port, LED1_Pin, GPIO_PIN_RESET);
+                HAL_Delay(200);
+            }
+            else{HAL_GPIO_WritePin(LED1_GPIO_Port, LED1_Pin, GPIO_PIN_RESET);}
+
+            if(led_com)    //led que indica fin de procesamiento
+             {
+            	HAL_GPIO_TogglePin(LED2_GPIO_Port, LED2_Pin);
+             }
+            else{HAL_GPIO_WritePin(LED2_GPIO_Port, LED2_Pin, GPIO_PIN_RESET);}
+
+            if(led_ok)  //led que indica esperando dato
+             {
+            	HAL_GPIO_WritePin(LED1_GPIO_Port, LED1_Pin, GPIO_PIN_SET);
+            	HAL_Delay(300);
+                HAL_GPIO_WritePin(LED1_GPIO_Port, LED1_Pin, GPIO_PIN_RESET);
+                HAL_Delay(300);
+             }else{HAL_GPIO_WritePin(LED1_GPIO_Port, LED1_Pin, GPIO_PIN_RESET);}
+
+            tmr[1] =0;
+            tmr[2] = 0;
+       }
+}
